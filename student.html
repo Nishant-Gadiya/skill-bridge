@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillBridge – Home</title>
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+/* ===== LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: #0f172a;
+  color: white;
+  padding: 30px 20px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  transition: transform 0.4s ease;
+  z-index: 1000;
+}
+.sidebar.closed { transform: translateX(-100%); }
+
+.sidebar-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.menu-btn {
+  background: #c7f000;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.sidebar a {
+  display: block;
+  margin: 15px 0;
+  color: #cbd5f5;
+  text-decoration: none;
+}
+.sidebar a:hover { color: white; }
+
+.logout {
+  color: #fca5a5;
+}
+
+.open-sidebar-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #c7f000;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 1200;
+  display: none;
+}
+
+/* ===== MAIN ===== */
+.main-content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  transition: 0.4s;
+}
+.main-content.full {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  padding: 80px 40px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== IMAGE OVERLAY ===== */
+.image-overlay {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.image-overlay img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+.image-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.7), rgba(0,0,0,.25));
+}
+
+/* ===== OVERLAY TEXT ===== */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 520px;
+  z-index: 2;
+}
+
+.section-tag {
+  font-size: 12px;
+  color: #c7f000;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.overlay-text h2 {
+  font-size: 42px;
+  margin: 18px 0;
+  transition: 0.3s;
+}
+.overlay-text h2:hover {
+  transform: translateY(-3px);
+  text-shadow: 0 0 15px rgba(199,240,0,.6);
+}
+
+.overlay-text button {
+  margin-top: 24px;
+  padding: 12px 28px;
+  border-radius: 25px;
+  border: none;
+  background: #c7f000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.overlay-text button:hover { transform: scale(1.05); }
+
+/* ===== NEWS DOTS ===== */
+.news-dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+.news-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  cursor: pointer;
+}
+.news-dot.active { background: #c7f000; }
+
+/* ===== ALUMNI CAROUSEL ===== */
+.alumni-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+.alumni-card {
+  min-width: 220px;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: .3s;
+}
+.alumni-card:hover { transform: translateY(-6px); }
+.alumni-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.modal-content img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.modal-body { padding: 25px; }
+
+.back-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<button id="openSidebarBtn" class="open-sidebar-btn" onclick="toggleSidebar()">☰</button>
+
+<div class="app-layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <h2>SkillBridge</h2>
+  </div>
+
+  <a href="student.html">🏠 Home</a>
+  <a href="profile.html">👤 Profile</a>
+  <a href="skill-tracker.html">📊 Skill Tracker</a>
+  <a href="career.html">🎯 Career Recommendation</a>
+  <a href="courses.html">📘 Course Recommendation</a>
+  <a href="alumni-connect.html">🎓 Alumni Connect</a>
+
+  <hr style="margin:30px 0;border-color:#334155;">
+  <a href="#" id="logoutBtn" class="logout">🚪 Logout</a>
+</aside>
+
+<main class="main-content" id="mainContent">
+
+<!-- LATEST NEWS -->
+<section class="section animate">
+  <div class="image-overlay" onclick="openModal()">
+    <img id="newsImage"
+         src="https://images.unsplash.com/photo-1581090700227-1e37b190418e">
+    <div class="overlay-text">
+      <span class="section-tag">LATEST NEWS</span>
+      <h2 id="newsTitle"></h2>
+      <p id="newsText"></p>
+    </div>
+    <div class="news-dots" id="newsDots"></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="section animate">
+  <div class="image-overlay">
+    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+    <div class="overlay-text">
+      <span class="section-tag">DASHBOARD</span>
+      <h2>Everything you need<br>in one place</h2>
+      <p>Skills, careers, courses and alumni guidance — connected.</p>
+      <button onclick="location.href='skill-tracker.html'">Go to Dashboard</button>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT CAREER PLATFORM -->
+<section class="section animate">
+  <div class="image-overlay">
+    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1">
+    <div class="overlay-text">
+      <span class="section-tag">STUDENT CAREER PLATFORM</span>
+      <h2>It’s your career.<br>We’ll help you build it.</h2>
+      <p>Track skills, explore AI-powered guidance and alumni mentorship.</p>
+      <button onclick="location.href='career.html'">Explore Careers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ALUMNI HIGHLIGHTS -->
+<section class="section animate">
+  <div class="image-overlay">
+    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c">
+    <div class="overlay-text">
+      <span class="section-tag">ALUMNI HIGHLIGHTS</span>
+      <h2>Learn from those<br>who’ve already made it</h2>
+      <p>Our alumni guide students with real-world insights.</p>
+      <button onclick="location.href='alumni-connect.html'">Connect with Alumni</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED ALUMNI -->
+<section class="section animate">
+  <h2>🎓 Featured Alumni</h2>
+  <div class="alumni-carousel" id="alumniCarousel"></div>
+</section>
+
+</main>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="newsModal">
+  <div class="modal-content">
+    <img id="modalImage">
+    <div class="modal-body">
+      <button class="back-btn" onclick="closeModal()">← Back to News</button>
+      <h2 id="modalTitle"></h2>
+      <p id="modalText"></p>
+    </div>
+  </div>
+</div>
+
+<!-- CORE JS -->
+<script>
+function toggleSidebar(){
+  sidebar.classList.toggle("closed");
+  mainContent.classList.toggle("full");
+  openSidebarBtn.style.display =
+    sidebar.classList.contains("closed") ? "block" : "none";
+}
+
+const obs = new IntersectionObserver(e =>
+  e.forEach(x => x.isIntersecting && x.target.classList.add("show")),
+  { threshold: .2 }
+);
+document.querySelectorAll(".animate").forEach(s => obs.observe(s));
+
+const news = [
+ {
+  title: "AI & ML Hiring Boom",
+  text: "AI & ML roles are expanding rapidly across industries.",
+  full: "AI & ML skills are now essential across domains.",
+  image: "https://images.unsplash.com/photo-1581090700227-1e37b190418e"
+ },
+ {
+  title: "Cloud & DevOps Demand",
+  text: "Cloud-native and DevOps skills dominate modern engineering.",
+  full: "Cloud and DevOps engineers are in high demand.",
+  image: "https://images.unsplash.com/photo-1518770660439-4636190af475"
+ }
+];
+
+let idx = 0;
+
+news.forEach((_, i) => {
+ const d = document.createElement("div");
+ d.className = "news-dot";
+ d.onclick = () => showNews(i);
+ newsDots.appendChild(d);
+});
+
+function showNews(i){
+ idx = i;
+ newsImage.src = news[i].image;
+ newsTitle.innerText = news[i].title;
+ newsText.innerText = news[i].text;
+ document.querySelectorAll(".news-dot")
+   .forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  showNews(0);
+  setInterval(()=>showNews((idx+1)%news.length),10000);
+});
+
+function openModal(){
+ modalImage.src = news[idx].image;
+ modalTitle.innerText = news[idx].title;
+ modalText.innerText = news[idx].full;
+ newsModal.style.display="flex";
+}
+function closeModal(){ newsModal.style.display="none"; }
+</script>
+
+<!-- FEATURED ALUMNI + AUTH -->
+<script type="module">
+import { auth, db } from "./js/firebase.js";
+import { signOut, onAuthStateChanged } from
+  "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { collection, getDocs } from
+  "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+/* 🔐 PROTECT PAGE */
+onAuthStateChanged(auth, (user) => {
+  if (!user) window.location.href = "index.html";
+});
+
+/* 🚪 LOGOUT */
+document.getElementById("logoutBtn").onclick = async (e) => {
+  e.preventDefault();
+  await signOut(auth);
+  localStorage.clear();
+  window.location.href = "index.html";
+};
+
+/* 🎓 LOAD ALUMNI */
+const wrap = document.getElementById("alumniCarousel");
+const snap = await getDocs(collection(db, "alumni"));
+
+snap.forEach(d => {
+ const a = d.data();
+ wrap.innerHTML += `
+  <div class="alumni-card"
+       onclick="location.href='alumni-connect.html?id=${d.id}'">
+    <img src="${a.image || 'https://via.placeholder.com/80'}">
+    <h4>${a.name}</h4>
+    <p>${a.role} @ ${a.company}</p>
+  </div>`;
+});
+</script>
+
+</body>
+</html>

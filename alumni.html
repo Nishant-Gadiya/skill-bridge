@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillBridge – Alumni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:#0f172a;
+  color:white;
+  overflow:hidden;
+}
+.navbar{
+  padding:18px 30px;
+  background:#020617;
+}
+.dashboard{
+  padding:30px;
+}
+.card{
+  background:#020617;
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.card button{
+  padding:8px 14px;
+  border:none;
+  border-radius:20px;
+  background:#22c55e;
+  cursor:pointer;
+}
+#chatScreen{
+  position:fixed;
+  inset:0;
+  background:#ece5dd;
+  display:none;
+  flex-direction:column;
+}
+.chat-header{
+  background:#075e54;
+  color:white;
+  padding:12px;
+  display:flex;
+  align-items:center;
+}
+.chat-header button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:18px;
+}
+#chatBody{
+  flex:1;
+  padding:12px;
+  overflow-y:auto;
+}
+.msg{
+  max-width:70%;
+  padding:10px;
+  border-radius:12px;
+  margin:6px 0;
+  color:#111827;   /* ✅ dark readable text */
+}
+#closebtn{
+  border-color: #111827;
+  background-color: #111827;
+  border-radius: 50%;
+}
+.sent{
+  background:#dcf8c6;
+  margin-left:auto;
+}
+.received{
+  background:white;
+}
+.chat-input{
+  padding:10px;
+  background:white;
+}
+.chat-input div{
+  display:flex;
+  gap:10px;
+}
+.chat-input input{
+  flex:1;
+  padding:10px;
+  border-radius:20px;
+  border:1px solid #ccc;
+}
+.chat-input button{
+  border:none;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  padding:0 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>SkillBridge – Alumni</h2>
+</div>
+
+<div class="dashboard">
+  <h3>Messages</h3>
+
+  <div class="card">
+    <span>Arjun (Student)</span>
+    <button onclick="openChat('Arjun')">Open Chat</button>
+  </div>
+
+  <div class="card">
+    <span>Neha (Student)</span>
+    <button onclick="openChat('Neha')">Open Chat</button>
+  </div>
+</div>
+
+<div id="chatScreen">
+  <div class="chat-header">
+    <button id="closebtn" onclick="closeChat()">⬅</button>
+  
+    <strong id="chatName">Student</strong>
+    <button onclick="clearChat()" style="margin-left:auto">🗑</button>
+  </div>
+
+  <div id="chatBody"></div>
+
+  <div class="chat-input">
+    <div>
+      <input id="msgInput" placeholder="Type a message">
+      <button onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openChat(name){
+  document.getElementById("chatName").innerText=name;
+  document.getElementById("chatScreen").style.display="flex";
+}
+function closeChat(){
+  document.getElementById("chatScreen").style.display="none";
+}
+</script>
+
+<script type="module">
+import { db } from "./js/firebase.js";
+import {
+  collection,
+  addDoc,
+  query,
+  orderBy,
+  onSnapshot,
+  serverTimestamp,
+  getDocs,
+  deleteDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const chatRef = collection(db,"chats","demoChat","messages");
+const q = query(chatRef,orderBy("timestamp"));
+
+const chatBody=document.getElementById("chatBody");
+const msgInput=document.getElementById("msgInput");
+
+onSnapshot(q,(snap)=>{
+  chatBody.innerHTML="";
+  snap.forEach(d=>{
+    const m=d.data();
+    const div=document.createElement("div");
+    div.className="msg "+(m.sender==="alumni"?"sent":"received");
+    div.textContent=m.text;
+    chatBody.appendChild(div);
+  });
+  chatBody.scrollTop=chatBody.scrollHeight;
+});
+
+window.sendMsg=async()=>{
+  if(!msgInput.value.trim())return;
+  await addDoc(chatRef,{
+    sender:"alumni",
+    text:msgInput.value,
+    timestamp:serverTimestamp()
+  });
+  msgInput.value="";
+};
+
+window.clearChat=async()=>{
+  const snap=await getDocs(chatRef);
+  snap.forEach(d=>deleteDoc(d.ref));
+};
+</script>
+
+</body>
+</html>

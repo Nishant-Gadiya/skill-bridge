@@ -1,0 +1,421 @@
+/* =========================================================
+   RESET + BASE
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8fafc;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   NAVBAR (ALL PAGES)
+   ========================================================= */
+.navbar {
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  color: white;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.navbar h2 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   LOGIN PAGE (NO STRUCTURE CHANGE)
+   ========================================================= */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 70px);
+}
+
+.auth-card {
+  background: white;
+  width: 360px;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+  animation: loginFade 0.8s ease forwards;
+}
+
+.auth-card h3 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 20px;
+}
+
+.auth-card input,
+.auth-card select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.auth-card input:focus,
+.auth-card select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.25);
+}
+
+.auth-card button {
+  width: 100%;
+}
+
+/* =========================================================
+   LOGIN SUCCESS ANIMATION
+   ========================================================= */
+.auth-success {
+  animation: successPulse 0.8s ease forwards;
+  border: 2px solid #10b981;
+}
+
+@keyframes successPulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(16,185,129,0.6); }
+  50%  { transform: scale(1.03); box-shadow: 0 0 25px rgba(16,185,129,0.8); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(16,185,129,0); }
+}
+
+/* =========================================================
+   DASHBOARD LAYOUT
+   ========================================================= */
+.dashboard-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* =========================================================
+   SECTIONS (ALL DASHBOARDS)
+   ========================================================= */
+.section {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  border-left: 6px solid #2563eb;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  animation: sectionUp 0.6s ease both;
+}
+
+.section h3 {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   BUTTONS (GLOBAL)
+   ========================================================= */
+button {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(37,99,235,0.35);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   AI LOADING STATE (NO JS CHANGE REQUIRED)
+   ========================================================= */
+button.loading {
+  pointer-events: none;
+  opacity: 0.7;
+  position: relative;
+}
+
+button.loading::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+/* =========================================================
+   INPUTS / SELECTS
+   ========================================================= */
+input,
+select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+}
+
+/* =========================================================
+   SKILL TRACKER
+   ========================================================= */
+.skill-inputs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#skillList li {
+  list-style: none;
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeIn 0.4s ease;
+}
+
+/* =========================================================
+   AI RESULT LISTS
+   ========================================================= */
+#careerList li,
+#courseListAI li {
+  background: #eef2ff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border-left: 4px solid #6366f1;
+  animation: fadeIn 0.4s ease;
+}
+
+/* =========================================================
+   CARDS (ALUMNI / COURSES)
+   ========================================================= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #f9fafb;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+/* =========================================================
+   CHAT UI
+   ========================================================= */
+#chatScreen {
+  background: #ece5dd;
+}
+
+#chatBody span {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+@keyframes loginFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sectionUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 768px) {
+  .skill-inputs {
+    flex-direction: column;
+  }
+
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .auth-card {
+    width: 90%;
+  }
+}
+
+/* ===== EXISTING STYLES (UNCHANGED) ===== */
+/* (your original style.css content stays here exactly as it is) */
+
+
+/* ===== ALUMNI CAROUSEL ===== */
+/* .alumni-carousel {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.alumni-track {
+  display: flex;
+  gap: 20px;
+}
+
+.alumni-card {
+  min-width: 220px;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.alumni-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.alumni-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.alumni-card h4 {
+  margin: 8px 0 4px;
+} */
+
+/* .alumni-card p {
+  font-size: 14px;
+  color: #555;
+} */
+
+/* ===== ALUMNI CAROUSEL ===== */
+/* .alumni-carousel {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.alumni-track {
+  display: flex;
+  gap: 20px;
+}
+
+.alumni-card {
+  min-width: 220px;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.alumni-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.alumni-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+ */
+
+
+ /* ===== ALUMNI CAROUSEL ===== */
+.alumni-carousel {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.alumni-track {
+  display: flex;
+  gap: 20px;
+}
+
+.alumni-card {
+  min-width: 220px;
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.alumni-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.alumni-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.alumni-card h4 {
+  margin: 8px 0 4px;
+}
+
+.alumni-card p {
+  font-size: 14px;
+  color: #555;
+}

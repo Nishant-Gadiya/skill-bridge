@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome to SkillBridge</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+/* Floating particles */
+.particles span{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:rgba(255,255,255,0.15);
+  border-radius:50%;
+  animation: float 12s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh) scale(0);}
+  to{transform:translateY(-10vh) scale(1);}
+}
+
+/* Main box */
+.container{
+  width:100%;
+  max-width:520px;
+  text-align:center;
+  padding:40px;
+  z-index:2;
+}
+
+/* BIG welcome text */
+#welcome{
+  font-size:52px;
+  font-weight:800;
+  line-height:1.2;
+  min-height:120px;
+  background:linear-gradient(90deg,#00fff0,#ffffff,#00fff0);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 25px rgba(0,255,240,0.35);
+}
+
+/* Subtitle animation */
+#subtitle{
+  margin-top:15px;
+  font-size:20px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:subtitleIn 1s ease forwards;
+  animation-delay:2.8s;
+}
+
+@keyframes subtitleIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* Form */
+.form{
+  margin-top:50px;
+  opacity:0;
+  transform:translateY(80px);
+  animation:formUp 1.2s cubic-bezier(.175,.885,.32,1.275) forwards;
+  animation-delay:3.6s;
+}
+
+@keyframes formUp{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+input{
+  width:100%;
+  padding:15px;
+  font-size:16px;
+  border:none;
+  border-radius:12px;
+  outline:none;
+  margin-bottom:22px;
+}
+
+/* Button with ripple */
+button{
+  width:100%;
+  padding:15px;
+  font-size:17px;
+  font-weight:700;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:#00fff0;
+  color:#000;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.35);
+}
+
+button span{
+  position:absolute;
+  background:rgba(255,255,255,0.6);
+  border-radius:50%;
+  transform:scale(0);
+  animation:ripple 0.6s linear;
+}
+
+@keyframes ripple{
+  to{
+    transform:scale(4);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Particle background -->
+<div class="particles">
+  <span style="left:10%;animation-delay:0s"></span>
+  <span style="left:30%;animation-delay:2s"></span>
+  <span style="left:50%;animation-delay:4s"></span>
+  <span style="left:70%;animation-delay:1s"></span>
+  <span style="left:90%;animation-delay:3s"></span>
+</div>
+
+<div class="container">
+  <div id="welcome"></div>
+  <div id="subtitle">Let’s set up your profile</div>
+
+  <div class="form">
+    <input id="goal" placeholder="Your goal">
+    <button onclick="finish(event)">Continue</button>
+  </div>
+</div>
+
+<script>
+/* Typing effect */
+const text="Welcome to SkillBridge 🚀";
+let i=0;
+const speed=80;
+const el=document.getElementById("welcome");
+
+function type(){
+  if(i<text.length){
+    el.innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(type,speed);
+  }
+}
+type();
+
+/* Button ripple */
+function finish(e){
+  const btn=e.currentTarget;
+  const circle=document.createElement("span");
+  const d=Math.max(btn.clientWidth,btn.clientHeight);
+  circle.style.width=circle.style.height=d+"px";
+  circle.style.left=e.offsetX-d/2+"px";
+  circle.style.top=e.offsetY-d/2+"px";
+  btn.appendChild(circle);
+  setTimeout(()=>circle.remove(),600);
+
+  const goal=document.getElementById("goal").value.trim();
+  if(goal===""){
+    alert("Please enter your goal");
+    return;
+  }
+  localStorage.setItem("goal",goal);
+  localStorage.removeItem("firstLogin");
+  setTimeout(()=>window.location.href="student.html",400);
+}
+</script>
+
+</body>
+</html>

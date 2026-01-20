@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillBridge – Alumni Connect</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ===== BASE ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+}
+
+/* ===== LAYOUT ===== */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  background: #0f172a;
+  color: white;
+  padding: 30px 20px;
+  position: fixed;
+  inset: 0 auto 0 0;
+  transition: transform 0.4s ease;
+  z-index: 1000;
+}
+.sidebar.closed { transform: translateX(-100%); }
+
+.sidebar-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.menu-btn {
+  background: #c7f000;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.sidebar a {
+  display: block;
+  margin: 15px 0;
+  color: #cbd5f5;
+  text-decoration: none;
+}
+.sidebar a:hover { color: white; }
+
+/* ===== MAIN ===== */
+.main-content {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  transition: 0.4s;
+}
+
+/* ===== SECTION ANIMATION ===== */
+.section {
+  padding: 80px 40px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== IMAGE OVERLAY ===== */
+.image-overlay {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.image-overlay img {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+}
+.image-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.75), rgba(0,0,0,.3));
+}
+
+/* ===== OVERLAY TEXT ===== */
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 520px;
+  z-index: 2;
+}
+
+.section-tag {
+  font-size: 12px;
+  color: #c7f000;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.overlay-text h2 {
+  font-size: 40px;
+  margin: 16px 0;
+}
+
+.overlay-text p {
+  opacity: .9;
+}
+
+/* ===== DOTS ===== */
+.dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 3;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  cursor: pointer;
+}
+.dot.active { background: #c7f000; }
+
+/* ===== ALUMNI GRID ===== */
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 25px;
+}
+
+.alumni-card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+  transition: .35s;
+}
+
+.alumni-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 55px rgba(0,0,0,.2);
+}
+
+.alumni-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .overlay-text {
+    left: 20px;
+    right: 20px;
+    text-align: center;
+  }
+  .overlay-text h2 { font-size: 30px; }
+  .image-overlay img { height: 360px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+    <h2>SkillBridge</h2>
+  </div>
+
+  <a href="student.html">🏠 Home</a>
+  <a href="skill-tracker.html">📊 Skill Tracker</a>
+  <a href="career.html">🎯 Career Recommendation</a>
+  <a href="courses.html">📘 Course Recommendation</a>
+  <a href="alumni-connect.html">🎓 Alumni Connect</a>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content" id="mainContent">
+
+<!-- 🎓 INTRODUCTION TO ALUMNI -->
+<section class="section animate">
+  <div class="image-overlay">
+    <img id="introImage">
+    <div class="overlay-text">
+      <span class="section-tag">MEET OUR ALUMNI</span>
+      <h2 id="introTitle"></h2>
+      <p id="introText"></p>
+    </div>
+    <div class="dots" id="introDots"></div>
+  </div>
+</section>
+
+<!-- 🏆 LATEST ALUMNI ACHIEVEMENTS -->
+<section class="section animate">
+  <div class="image-overlay" onclick="openAchievement()">
+    <img id="achImage">
+    <div class="overlay-text">
+      <span class="section-tag">ALUMNI ACHIEVEMENTS</span>
+      <h2 id="achName"></h2>
+      <p id="achText"></p>
+    </div>
+    <div class="dots" id="achDots"></div>
+  </div>
+</section>
+
+<!-- 🎓 ALL ALUMNI -->
+<section class="section animate">
+  <h2>🎓 Our Alumni</h2>
+  <div class="alumni-grid" id="alumniGrid"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ===== SECTION ANIMATION ===== */
+const obs = new IntersectionObserver(e =>
+  e.forEach(x => x.isIntersecting && x.target.classList.add("show")),
+  { threshold: .2 }
+);
+document.querySelectorAll(".animate").forEach(s => obs.observe(s));
+
+/* ===== INTRO SLIDES ===== */
+const introSlides = [
+ {
+  title: "Learn from Experienced Alumni",
+  text: "Our alumni guide students with real-world industry knowledge and mentorship.",
+  image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c"
+ },
+ {
+  title: "Career Guidance that Matters",
+  text: "Get insights into career paths, skills, and industry expectations.",
+  image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d"
+ }
+];
+
+let introIndex = 0;
+
+introSlides.forEach((_, i) => {
+ const d = document.createElement("div");
+ d.className = "dot";
+ d.onclick = () => showIntro(i);
+ introDots.appendChild(d);
+});
+
+function showIntro(i){
+ introIndex = i;
+ introImage.src = introSlides[i].image;
+ introTitle.innerText = introSlides[i].title;
+ introText.innerText = introSlides[i].text;
+ document.querySelectorAll("#introDots .dot")
+  .forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+showIntro(0);
+setInterval(()=>showIntro((introIndex+1)%introSlides.length),10000);
+
+/* ===== ACHIEVEMENTS SLIDES ===== */
+const achievements = [
+ {
+  name: "Ananya Sharma",
+  text: "Software Engineer at Google",
+  image: "https://images.unsplash.com/photo-1603415526960-f7e0328c63b1",
+  id: "demo1"
+ },
+ {
+  name: "Rahul Verma",
+  text: "Data Scientist at Amazon",
+  image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+  id: "demo2"
+ }
+];
+
+let achIndex = 0;
+
+achievements.forEach((_, i) => {
+ const d = document.createElement("div");
+ d.className = "dot";
+ d.onclick = () => showAchievement(i);
+ achDots.appendChild(d);
+});
+
+function showAchievement(i){
+ achIndex = i;
+ achImage.src = achievements[i].image;
+ achName.innerText = achievements[i].name;
+ achText.innerText = achievements[i].text;
+ document.querySelectorAll("#achDots .dot")
+  .forEach((d,j)=>d.classList.toggle("active",j===i));
+}
+showAchievement(0);
+setInterval(()=>showAchievement((achIndex+1)%achievements.length),10000);
+
+function openAchievement(){
+ window.location.href = `alumni.html?id=${achievements[achIndex].id}`;
+}
+
+/* ===== SIDEBAR ===== */
+function toggleSidebar(){
+ sidebar.classList.toggle("closed");
+}
+</script>
+
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, getDocs }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const grid = document.getElementById("alumniGrid");
+
+const snap = await getDocs(collection(db,"alumni"));
+snap.forEach(d=>{
+ const a = d.data();
+ grid.innerHTML+=`
+  <div class="alumni-card"
+       onclick="location.href='alumni.html?id=${d.id}'">
+    <img src="${a.image||'https://via.placeholder.com/80'}">
+    <h4>${a.name}</h4>
+    <p>${a.role||''} ${a.company?'@ '+a.company:''}</p>
+  </div>`;
+});
+</script>
+
+</body>
+</html>

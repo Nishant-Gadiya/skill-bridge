@@ -1,0 +1,23 @@
+{
+  "Web Developer": [
+    "HTML", "CSS", "JavaScript", "React", "Frontend", "Backend"
+  ],
+  "Backend Developer": [
+    "Node.js", "Python", "Databases", "APIs", "System Design"
+  ],
+  "Data Scientist": [
+    "Python", "Machine Learning", "Statistics", "Data Analysis"
+  ],
+  "Machine Learning Engineer": [
+    "Python", "Deep Learning", "ML", "TensorFlow", "Model Deployment"
+  ],
+  "Cloud Engineer": [
+    "AWS", "Azure", "Cloud Computing", "Docker", "Kubernetes"
+  ],
+  "Java Developer": [
+    "Java", "Spring Boot", "OOP", "Microservices"
+  ],
+  "Cybersecurity Analyst": [
+    "Networking", "Security", "Linux", "Ethical Hacking"
+  ]
+}

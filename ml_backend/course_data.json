@@ -1,0 +1,23 @@
+{
+  "Python for Data Science": [
+    "Python", "Data Analysis", "NumPy", "Pandas"
+  ],
+  "Machine Learning Foundations": [
+    "Machine Learning", "ML", "Supervised Learning"
+  ],
+  "Statistics for ML": [
+    "Statistics", "Probability", "Data Analysis"
+  ],
+  "Deep Learning with TensorFlow": [
+    "Deep Learning", "TensorFlow", "Neural Networks"
+  ],
+  "Web Development Bootcamp": [
+    "HTML", "CSS", "JavaScript", "React"
+  ],
+  "AWS Cloud Practitioner": [
+    "Cloud", "AWS", "Infrastructure"
+  ],
+  "Java Spring Boot": [
+    "Java", "Spring Boot", "Backend"
+  ]
+}

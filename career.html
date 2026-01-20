@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillBridge – Career Recommendation</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ===== BASE ===== */
+body.student-page {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 30px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.navbar button {
+  background: #c7f000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.navbar button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 15px rgba(199,240,0,.7);
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  margin: 40px;
+  animation: heroReveal 1s ease;
+}
+
+@keyframes heroReveal {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.hero img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,.75), rgba(0,0,0,.25));
+}
+
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 60px;
+  transform: translateY(-50%);
+  color: white;
+  max-width: 540px;
+  z-index: 2;
+}
+
+.hero-text h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+.hero-text p { opacity: .9; }
+
+/* ===== SECTIONS ===== */
+.section {
+  margin: 40px;
+  padding: 35px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+  animation: sectionFade .8s ease both;
+}
+
+@keyframes sectionFade {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== GRID ===== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+}
+
+/* ===== CARD (HOME STYLE HOVER) ===== */
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+  overflow: hidden;
+  perspective: 800px;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(199,240,0,0.35),
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-100%);
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.card:hover {
+  transform: translateY(-14px) rotateX(6deg) rotateY(-2deg);
+  box-shadow:
+    0 28px 60px rgba(0,0,0,0.25),
+    0 0 0 2px rgba(199,240,0,0.65),
+    0 0 25px rgba(199,240,0,0.4);
+}
+
+.card:hover::before {
+  opacity: 1;
+  transform: translateX(100%);
+}
+
+.card:hover h4 {
+  text-shadow: 0 0 10px rgba(199,240,0,0.7);
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.card:hover a {
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(37,99,235,0.6);
+}
+
+/* ===== BUTTON ===== */
+.career-btn {
+  margin-top: 18px;
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.4s ease;
+  box-shadow:
+    0 0 18px rgba(147,51,234,.6),
+    0 0 35px rgba(37,99,235,.6);
+}
+
+.career-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow:
+    0 0 25px rgba(147,51,234,.9),
+    0 0 45px rgba(37,99,235,.9);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+  .hero { margin: 20px; }
+  .hero-text { left: 20px; }
+  .hero-text h2 { font-size: 30px; }
+  .section { margin: 20px; }
+}
+</style>
+</head>
+
+<body class="student-page">
+
+<nav class="navbar">
+  <h2>🎯 Career Recommendation</h2>
+  <button onclick="location.href='student.html'">⬅ Back</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1526378722484-cc5c5105a1b9">
+  <div class="hero-text">
+    <h2>Find the right career path</h2>
+    <p>Based on your skills, interests & industry trends</p>
+  </div>
+</div>
+
+<!-- TRENDING CAREERS -->
+<div class="section">
+  <h3>🔥 Trending Careers</h3>
+  <div class="card-grid">
+
+    <div class="card">
+      <h4>AI Engineer</h4>
+      <p>Build intelligent systems & models</p>
+      <a href="https://www.youtube.com/results?search_query=ai+engineer+career+roadmap" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+    <div class="card">
+      <h4>Data Scientist</h4>
+      <p>Analytics & predictive modeling</p>
+      <a href="https://www.youtube.com/results?search_query=data+scientist+career+roadmap" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+    <div class="card">
+      <h4>Cloud Engineer</h4>
+      <p>AWS, Azure & DevOps</p>
+      <a href="https://www.youtube.com/results?search_query=cloud+engineer+career+roadmap" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- HIGH GROWTH CAREERS -->
+<div class="section">
+  <h3>🚀 High-Growth Careers</h3>
+  <div class="card-grid">
+
+    <div class="card">
+      <h4>Cybersecurity Engineer</h4>
+      <p>Security & ethical hacking</p>
+      <a href="https://www.youtube.com/results?search_query=cybersecurity+career+roadmap" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+    <div class="card">
+      <h4>Full Stack Developer</h4>
+      <p>Frontend + Backend mastery</p>
+      <a href="https://www.youtube.com/results?search_query=full+stack+developer+roadmap" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+    <div class="card">
+      <h4>Product Engineer</h4>
+      <p>Build scalable products</p>
+      <a href="https://www.youtube.com/results?search_query=product+engineer+career" target="_blank">
+        ▶ Watch Roadmap
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- CAREER ACTION -->
+<div class="section">
+  <h3>🎯 Get Career Recommendation</h3>
+  <p>Analyze your skills to generate best-fit career paths.</p>
+
+  <button class="career-btn" onclick="getCareerRecommendation()">
+    🔍 Get Career Recommendation
+  </button>
+</div>
+
+<!-- CAREER RESULT -->
+<div class="section">
+  <h3>🤖 Recommended for You</h3>
+  <div id="careerResult"></div>
+</div>
+
+<script>
+function getCareerRecommendation() {
+  document.getElementById("careerResult").innerHTML = `
+    <div class="card">
+      <h4>Software Engineer</h4>
+      <p>Strong match based on your current skill set</p>
+      <a href="https://www.youtube.com/results?search_query=software+engineer+career+roadmap" target="_blank">
+        ▶ Watch Career Roadmap
+      </a>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SkillBridge – My Profile</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+/* =====================
+   DEEP AURORA BACKGROUND 🌌
+===================== */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(56,189,248,0.15), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(99,102,241,0.18), transparent 40%),
+    linear-gradient(135deg,#020617,#0f172a);
+  overflow:hidden;
+  position:relative;
+}
+
+/* Moving light fog */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.05), transparent 60%);
+  animation:fogMove 30s linear infinite;
+  z-index:0;
+}
+
+@keyframes fogMove{
+  from{transform:translate(0,0);}
+  to{transform:translate(300px,-300px);}
+}
+
+/* Star dust */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
+  background-size:120px 120px;
+  opacity:.25;
+  animation:stars 18s linear infinite;
+  z-index:1;
+}
+
+@keyframes stars{
+  from{background-position:0 0;}
+  to{background-position:600px -800px;}
+}
+
+/* =====================
+   PROFILE CARD ✨
+===================== */
+.profile-card{
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  padding:34px 42px;
+  border-radius:18px;
+  width:100%;
+  max-width:430px;
+  z-index:2;
+  position:relative;
+
+  animation:fadeUp .8s ease forwards, float 6s ease-in-out infinite;
+  transition:transform .15s ease, box-shadow .3s ease;
+
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.25),
+    0 0 40px rgba(99,102,241,.15);
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+/* Glow sweep */
+.profile-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(
+    120deg,
+    transparent 40%,
+    rgba(255,255,255,.6),
+    transparent 60%
+  );
+  opacity:.3;
+  animation:sweep 6s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes sweep{
+  0%{transform:translateX(-120%);}
+  50%{transform:translateX(120%);}
+  100%{transform:translateX(120%);}
+}
+
+/* =====================
+   TEXT ✍️
+===================== */
+.profile-card h2{
+  text-align:center;
+  margin-bottom:22px;
+  font-size:26px;
+  background:linear-gradient(90deg,#2563eb,#1e40af);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+
+.profile-info p{
+  margin:12px 0;
+  font-size:15px;
+  color:#334155;
+}
+
+.profile-info strong{
+  color:#0f172a;
+}
+
+/* =====================
+   BUTTONS 🚀
+===================== */
+.btn-group{
+  display:flex;
+  gap:14px;
+  margin-top:28px;
+}
+
+.back-btn,
+.logout-btn{
+  flex:1;
+  padding:14px;
+  border-radius:999px;
+  font-size:14px;
+  color:white;
+  border:none;
+  cursor:pointer;
+  transition:all .25s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.back-btn{
+  background:linear-gradient(135deg,#2563eb,#1e40af);
+}
+
+.logout-btn{
+  background:linear-gradient(135deg,#dc2626,#991b1b);
+}
+
+.back-btn:hover,
+.logout-btn:hover{
+  transform:translateY(-2px);
+}
+
+.back-btn:active,
+.logout-btn:active{
+  transform:scale(.96);
+}
+
+.back-btn::before,
+.logout-btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+  );
+  transform:translateX(-100%);
+  transition:transform .6s ease;
+}
+
+.back-btn:hover::before,
+.logout-btn:hover::before{
+  transform:translateX(100%);
+}
+
+/* =====================
+   PREMIUM CARD BORDER 🌈
+===================== */
+.profile-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+  background:linear-gradient(
+    120deg,
+    #38bdf8,
+    #6366f1,
+    #38bdf8
+  );
+  filter:blur(14px);
+  opacity:.35;
+  z-index:-1;
+  animation:borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow{
+  from{filter:blur(14px) hue-rotate(0deg);}
+  to{filter:blur(14px) hue-rotate(360deg);}
+}
+
+/* =====================
+   TITLE GRADIENT MOTION
+===================== */
+.profile-card h2{
+  background-size:200% 200%;
+  animation:titleFlow 6s ease infinite;
+}
+
+@keyframes titleFlow{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* =====================
+   STAGGERED INFO LOAD
+===================== */
+.profile-info p{
+  opacity:0;
+  transform:translateY(10px);
+  animation:infoIn .6s ease forwards;
+}
+
+.profile-info p:nth-child(1){animation-delay:.2s;}
+.profile-info p:nth-child(2){animation-delay:.4s;}
+.profile-info p:nth-child(3){animation-delay:.6s;}
+
+@keyframes infoIn{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =====================
+   ONLINE BADGE 🟢
+===================== */
+.profile-card::marker{content:none;}
+
+.status{
+  position:absolute;
+  top:18px;
+  right:18px;
+  font-size:12px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(34,197,94,.15);
+  color:#16a34a;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.status::before{
+  content:"";
+  width:8px;
+  height:8px;
+  background:#22c55e;
+  border-radius:50%;
+  box-shadow:0 0 8px #22c55e;
+}
+
+/* =====================
+   BUTTON MAGNET EFFECT
+===================== */
+.back-btn,
+.logout-btn{
+  will-change:transform;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-card">
+  <div class="status">Online</div>
+
+  <h2>👤 My Profile</h2>
+
+  <div class="profile-info">
+    <p><strong>Name:</strong> <span id="userName">—</span></p>
+    <p><strong>Email:</strong> <span id="userEmail">—</span></p>
+    <p><strong>Role:</strong> <span id="userRole">—</span></p>
+  </div>
+
+  <div class="btn-group">
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+  </div>
+</div>
+
+<!-- JS / Firebase UNCHANGED -->
+<script type="module">
+  import { auth, db } from "./js/firebase.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const nameEl = document.getElementById("userName");
+  const emailEl = document.getElementById("userEmail");
+  const roleEl = document.getElementById("userRole");
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) return window.location.href = "index.html"; 
+
+
+    emailEl.textContent = user.email;
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists()) {
+      nameEl.textContent = snap.data().name || "—";
+      roleEl.textContent = snap.data().role || "—";
+    }
+  });
+
+  window.goBack = () => window.location.href = "student.html";
+  window.logout = async () => {
+    await signOut(auth);
+    window.location.href = "index.html";
+  };
+</script>
+<script>
+const card = document.querySelector(".profile-card");
+const buttons = document.querySelectorAll("button");
+
+let idleTimer;
+
+/* 3D Parallax */
+document.addEventListener("mousemove", e => {
+  const x = (window.innerWidth/2 - e.clientX) / 30;
+  const y = (window.innerHeight/2 - e.clientY) / 30;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg) translateY(-6px)`;
+  resetIdle();
+});
+
+document.addEventListener("mouseleave", resetIdle);
+
+/* Magnetic buttons */
+buttons.forEach(btn=>{
+  btn.addEventListener("mousemove",e=>{
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.15}px,${y*0.15}px)`;
+  });
+  btn.addEventListener("mouseleave",()=>{
+    btn.style.transform = "";
+  });
+});
+
+/* Idle breathing */
+function resetIdle(){
+  clearTimeout(idleTimer);
+  card.style.animationPlayState="running";
+  idleTimer=setTimeout(()=>{
+    card.style.animationPlayState="paused";
+    card.style.transform="translateY(-4px)";
+  },4000);
+}
+resetIdle();
+</script>
+
+
+
+</body>
+</html>
